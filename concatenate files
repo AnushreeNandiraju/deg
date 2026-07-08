@@ -1,0 +1,16 @@
+folder <- "C:/Users/famna/Downloads/ayanna kidney project-20260708T194433Z-3-001/ayanna kidney project"
+files <- list.files(folder, pattern = "\\.txt$", full.names = TRUE)
+
+first_df <- read.delim(files[1], stringsAsFactors = FALSE)
+out <- data.frame(id = first_df[[1]])
+out[[tools::file_path_sans_ext(basename(files[1]))]] <- first_df[[2]]
+
+for (f in files[-1]) {
+  x <- read.delim(f, stringsAsFactors = FALSE)
+  out[[tools::file_path_sans_ext(basename(f))]] <- x[[2]]
+  cat("done:", basename(f), "\n")
+}
+
+
+
+saveRDS(out, file = "C:/Users/famna/Downloads/ayanna kidney project-20260708T194433Z-3-001/ayanna kidney project/out.rds")
